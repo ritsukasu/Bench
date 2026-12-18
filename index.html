@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Bench — a local-first, keyboard-first workbench for notes, snippets, dev utilities and focus." />
+    <meta name="theme-color" content="#0A0A0B" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23121214%22/%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2263%22 height=%2263%22 rx=%2213.5%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.08%22/%3E%3Cpath fill=%22%2310B981%22 d=%22M25 19L29 21L29 37L21 41L17 39L17 23Z%22/%3E%3Cpath fill=%22%23A7F3D0%22 d=%22M25 19L29 21L21 25L17 23Z%22/%3E%3Cpath fill=%22%236EE7B7%22 d=%22M17 23L21 25L21 41L17 39Z%22/%3E%3Cpath fill=%22%2310B981%22 d=%22M27 32L41 39L41 41L37 43L23 36L23 34Z%22/%3E%3Cpath fill=%22%23A7F3D0%22 d=%22M27 32L41 39L37 41L23 34Z%22/%3E%3Cpath fill=%22%236EE7B7%22 d=%22M23 34L37 41L37 43L23 36Z%22/%3E%3Cpath fill=%22%2310B981%22 d=%22M43 28L47 30L47 46L39 50L35 48L35 32Z%22/%3E%3Cpath fill=%22%23A7F3D0%22 d=%22M43 28L47 30L39 34L35 32Z%22/%3E%3Cpath fill=%22%236EE7B7%22 d=%22M35 32L39 34L39 50L35 48Z%22/%3E%3Cpath fill=%22%2310B981%22 d=%22M25 13L51 26L51 30L39 36L13 23L13 19Z%22/%3E%3Cpath fill=%22%23A7F3D0%22 d=%22M25 13L51 26L39 32L13 19Z%22/%3E%3Cpath fill=%22%236EE7B7%22 d=%22M13 19L39 32L39 36L13 23Z%22/%3E%3C/svg%3E" />
+    <title>Bench</title>
+    <meta name="claude:search" content="Bench is a dark, keyboard-first developer workbench in one page. It has a command palette, a Markdown scratchpad with live preview, a code snippet vault with syntax highlighting, JSON, color contrast and Base64 utilities, and a Pomodoro focus timer. It resembles Raycast or Linear in style and keeps everything in the browser." />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('bench:v1') || 'null');
+        if (saved && saved.prefs && saved.prefs.theme === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
