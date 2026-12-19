@@ -4,7 +4,7 @@
 
 # Bench
 
-**Notes, snippets, dev utilities and a focus timer — in one quiet, keyboard-first tab.**
+**Notes, snippets, dev tools, and a focus timer in one quiet, keyboard-first tab.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-6EE7B7?style=flat-square&logo=githubpages&logoColor=052E1F)](https://ritsukasu.github.io/bench/)
 ![React](https://img.shields.io/badge/React_18-0A0A0B?style=flat-square&logo=react&logoColor=61DAFB)
@@ -16,24 +16,23 @@
 
 <br />
 
-![Bench — command palette over the Smart Scratchpad](docs/screenshots/hero-dashboard.png)
+![Bench command palette over the Smart Scratchpad](docs/screenshots/hero-dashboard.png)
 
 ## Why
 
-Quick dev chores usually mean ten open tabs: a JSON formatter, a contrast checker, a Base64 decoder, a timer, a notes app. Bench puts them in one fast, offline-capable page with no account, no backend and no tracking.
+Replace ten open tabs with one offline-ready page. No account, no backend, and no tracking.
 
 ## Features
 
-- **Command palette** — `Ctrl K` / `⌘ K` fuzzy-searches tools, notes, snippets and actions. Type anything that doesn’t match and press `↵` to turn it into a note.
-- **Smart Scratchpad** — autosaving Markdown notes with live preview (`Ctrl E`), task lists, syntax-highlighted code fences, pin-to-top, word/character counts and one-click `.md` export.
-- **Snippet Vault** — tagged snippets for JavaScript, Python, C#, SQL, HTML and CSS with syntax highlighting, language/tag filters, full-text search and one-key copy (`C`).
-- **Dev Utilities**
-  - JSON formatter and validator: beautify (2/4/tab) or minify, with exact line/column errors and a jump-to-error button
-  - Color converter (HEX ↔ RGB ↔ HSL, alpha supported) and WCAG contrast checker with live AA/AAA badges
-  - Base64 (UTF-8 safe, URL-safe alphabet) and URL encoder/decoder with clear error messages
-- **Focus Timer** — adjustable Pomodoro intervals, long-break cycles, a progress ring, daily stats and a gentle chime synthesized with the Web Audio API (no audio files). The timer survives reloads and shows in the tab title.
-- **Undo, everywhere it matters** — deleting a note or snippet shows a toast with **Undo**.
-- **Accessible by default** — full keyboard navigation, visible focus rings, labelled icon buttons, and text tokens that meet WCAG AA in both themes.
+- **Command palette**: `Ctrl K` / `⌘ K` searches tools, notes, snippets, and actions. Press `↵` on a non-match to save it as a note.
+- **Smart Scratchpad**: Autosaving Markdown notes with live preview (`Ctrl E`), task lists, code fences, pinning, word counts, and `.md` export.
+- **Snippet Vault**: Tagged snippets for JS, Python, C#, SQL, HTML, and CSS with search, filters, and one-key copy (`C`).
+- **Dev Utilities**:
+  - JSON formatter/validator (2/4/tab or minify, line/column errors, jump-to-error)
+  - Color converter (HEX ↔ RGB ↔ HSL, alpha) and WCAG AA/AAA contrast checker
+  - UTF-8/URL-safe Base64 and URL encoder/decoder
+- **Focus Timer**: Pomodoro cycles, progress ring, daily stats, Web Audio chime, tab-title countdown, and reload persistence.
+- **Undo & accessibility**: Toast undo for deletes, keyboard navigation, focus rings, and WCAG AA text contrast.
 
 ## Gallery
 
@@ -53,73 +52,31 @@ Quick dev chores usually mean ten open tabs: a JSON formatter, a contrast checke
 
 </details>
 
-## Keyboard shortcuts
+## Shortcuts
 
-Single-key shortcuts work whenever focus isn’t in a text field.
+Active outside text inputs.
 
-| Shortcut | Action |
+| Key | Action |
 | --- | --- |
-| `Ctrl K` / `⌘ K` | Open / close the command palette |
+| `Ctrl K` / `⌘ K` | Toggle command palette |
 | `N` | New note |
-| `1` – `5` | Scratchpad · Snippets · Utilities · Focus · Settings |
+| `1`–`5` | Switch views (Scratchpad, Snippets, Utilities, Focus, Settings) |
 | `/` | Search notes or snippets |
 | `Ctrl E` / `⌘ E` | Toggle Markdown preview |
-| `C` / `E` | Copy / edit the selected snippet |
+| `C` / `E` | Copy or edit selected snippet |
 | `Ctrl ↵` / `⌘ ↵` | Save snippet |
-| `Space` · `R` · `S` | Start/pause · reset · skip the focus timer |
-| `↑` `↓` `↵` | Move through and run palette results |
-| `Esc` | Close the palette, cancel editing, clear a search |
+| `Space` · `R` · `S` | Start/pause, reset, or skip timer |
+| `↑` `↓` `↵` | Navigate and run palette results |
+| `Esc` | Close palette, cancel edit, or clear search |
 
-## Local development
+## Run locally
 
 Requires Node 18+.
 
 ```bash
-git clone https://github.com/ritsukasu/bench.git
+git clone [https://github.com/ritsukasu/bench.git](https://github.com/ritsukasu/bench.git)
 cd bench
 npm install
-npm run dev          # http://localhost:5173
-npm run build        # production build in dist/
-npm run preview      # serve the build locally
-```
-
-Refresh the README screenshots from a fresh build:
-
-```bash
-npx playwright install chromium   # once
-npm run build && npm run capture  # writes docs/screenshots/*.png
-```
-
-`npm run build:single` produces a single self-contained `dist-single/index.html` (fonts and scripts inlined) that works straight from the file system.
-
-## Deploy to GitHub Pages
-
-1. Push the repository to GitHub with `main` as the default branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app and publishes `dist/`.
-4. The site goes live at `https://ritsukasu.github.io/bench/`.
-
-`vite.config.js` uses `base: './'`, so the build works under any repository name or custom domain without changes.
-
-## Project structure
-
-```
-src/
-├── lib/          Pure logic: storage schema, seed data, fuzzy search, JSON,
-│                 color/contrast math, encoders, Markdown, tokenizer, Web Audio chime
-├── state/        BenchStore (persisted state + actions), FocusTimer, Toasts
-├── components/   Sidebar, CommandPalette, CodeBlock, UI primitives
-└── views/        Scratchpad, Snippets, Utilities, Focus, Settings
-```
-
-## Privacy & data
-
-Bench is 100% client-side. Notes, snippets, timer settings and stats live in your browser’s `localStorage` under one versioned key (`bench:v1`), and nothing is sent to a server. Because that data belongs to one browser profile, use **Settings → Backup → Export** to download a JSON backup and **Import** to restore it on another device. Imports are validated and you confirm them before anything is replaced.
-
-<br />
-
-<div align="center">
-
-[![MIT License](https://img.shields.io/badge/License-MIT-6EE7B7?style=flat-square)](LICENSE)
-
-</div>
+npm run dev           # http://localhost:5173
+npm run build         # dist/
+npm run build:single  # single-file build in dist-single/index.html
