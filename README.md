@@ -6,7 +6,7 @@
 
 **Notes, snippets, dev tools, and a focus timer in one quiet, keyboard-first tab.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-6EE7B7?style=flat-square&logo=githubpages&logoColor=052E1F)](https://ritsukasu.github.io/bench/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-6EE7B7?style=flat-square&logo=githubpages&logoColor=052E1F)](https://ritsukasu.github.io/Bench/)
 ![React](https://img.shields.io/badge/React_18-0A0A0B?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_5-0A0A0B?style=flat-square&logo=vite&logoColor=FFD62E)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0A0A0B?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
